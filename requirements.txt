@@ -1,0 +1,16 @@
+torch>=2.2
+torchvision>=0.17
+numpy>=1.24
+scipy>=1.10
+pillow>=10.0
+opencv-python-headless>=4.8,<5
+imageio-ffmpeg>=0.4.9
+pymupdf>=1.23
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+# MTCNN: install separately so it does not downgrade torch/numpy:
+#   pip install facenet-pytorch --no-deps
+#   pip install requests tqdm
+requests
+tqdm

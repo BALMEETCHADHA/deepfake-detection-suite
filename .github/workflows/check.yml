@@ -1,0 +1,25 @@
+name: check
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-dev.txt
+      - run: pip install facenet-pytorch --no-deps
+      - run: python -m unittest discover -v tests
+      - run: python smoke_test.py
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: 08_frontend }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
